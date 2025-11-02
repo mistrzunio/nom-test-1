@@ -6,21 +6,21 @@ The web application is an interactive, endless coloring page generator focused o
 
 ### Functional Requirements
 * Content Generation:
-    * Procedurally generate an isometric medieval city landscape (e.g., buildings, streets, towers, walls) with high number of dense buildings in tiles or chunks.
-    * Start with a central view; expand infinitely as the user scrolls.
-    * Ensure generated areas are divided into clickable, colorable regions (e.g., using SVG paths or canvas shapes for fillable zones).
+    * (CC-11) Procedurally generate an isometric medieval city landscape (e.g., buildings, streets, towers, walls) with high number of dense buildings in tiles or chunks.
+    * (CC-12) Start with a central view; expand infinitely as the user scrolls.
+    * (CC-13) Ensure generated areas are divided into clickable, colorable regions (e.g., using SVG paths or canvas shapes for fillable zones).
 * User Interaction:
-    * Clicking on a region cycles through colors from a predefined palette of basic colors (e.g., 12 colors like red, blue, green, etc.).
-    * Support touch events for mobile devices (tap instead of click).
-    * Infinite scrolling: Detect when the viewport approaches the edge of loaded content and generate/extend in that direction (up, down, left, right, or diagonally).
+    * (UI-11) Clicking on a region cycles through colors from a predefined palette of basic colors (e.g., 12 colors like red, blue, green, etc.).
+    * (UI-12) Support touch events for mobile devices (tap instead of click).
+    * (UI-13) Infinite scrolling: Detect when the viewport approaches the edge of loaded content and generate/extend in that direction (up, down, left, right, or diagonally).
 * Palette Management:
-    * Display a fixed palette UI (e.g., color swatches at the bottom or side).
-    * Allow customization (e.g., user selects from predefined themes), but default to 12 basic colors.
+    * (PL-11) Display a fixed palette UI (e.g., color swatches at the bottom or side).
+    * (PL-12) Allow customization (e.g., user selects from predefined themes), but default to 12 basic colors.
 * View Controls:
-    * Smooth scrolling/panning with mouse drag, touch gestures, or arrow keys.
-    * Optional zoom in/out for detailed coloring.
+    * (VV-11) Smooth scrolling/panning with mouse drag, touch gestures, or arrow keys.
+    * (VV-12) Optional zoom in/out for detailed coloring.
 * Persistence (Optional Enhancement):
-    * Save user-colored state locally (e.g., via localStorage) to resume sessions.
+    * (PR-11) Save user-colored state locally (e.g., via localStorage) to resume sessions.
 
 ### Non-Functional Requirements
 * Compatibility: Responsive design for all devices (mobile, tablet, desktop) using media queries and touch-friendly interactions. Target modern browsers (Chrome, Firefox, Safari, Edge).
@@ -50,3 +50,60 @@ Technology Stack
 * Isometric Projection: Convert 2D grid to isometric view using math formulas (e.g., x’ = (x - y) * tileWidth / 2, y’ = (x + y) * tileHeight / 2).
 * Coloring Mechanism: Each region as a polygon/path; on click, detect hit (Canvas hit regions or SVG element query), then update fill color from palette cycle.
 
+
+## Getting started (local)
+
+This repository contains a minimal Vite + React prototype of the VibCol app.
+
+Requirements: Node.js 18+ and npm.
+
+To run locally:
+
+1. Install dependencies:
+
+    npm install
+
+2. Start the dev server:
+
+    npm run dev
+
+Open http://localhost:5173 in your browser. Use drag to pan the isometric scene, wheel to zoom, and click tiles to cycle through the palette. Colored state is persisted to localStorage.
+
+Notes and next steps:
+- The current prototype generates a large initial grid and demonstrates pan/zoom/click/persist behavior. For a full implementation you can:
+  - Implement chunked infinite generation and unloading of distant chunks.
+  - Replace the simple diamond tiles with richer procedurally generated building polygons.
+  - Add keyboard accessibility and more robust hit-testing if the map grows large.
+
+
+
+# Prompts: 
+```
+# GPT-5-mini
+
+Develop vibcol app accoding to the specification in README.md
+
+# Fix 1
+In result of testing, there is only grid visible, no landspace elements as stated in requirement (CC-11)  Procedurally generate an isometric medieval city landscape (e.g., buildings, streets, towers, walls) with high number of dense buildings in tiles or chunks.
+Additionally, it colors wrong grid cell on click
+Fix above problems  
+
+# Fix 2
+Improve building visuals, introduce diverse buildings of multipe types. 
+
+Also following requirement does not seem to work: (UI-11) Clicking on a region cycles through colors from a predefined palette of basic colors (e.g., 12 colors like red, blue, green, etc.).
+
+# fix 3 
+Add richer building geometry (separate roof materials, windows, doors) and occlusion for tall buildings (overlapping depth handling).
+
+Also improve click detection logic: currently it detects click on building floor only. Floor is usually invisible because it is obstructed by building in front of it. Instead detect click on visible elements as walls and roof
+
+
+# fix 4
+There is small rectangle artifact visible above top corner of some buildings, it seem to be corelated with building heighs at is not visible for buildings lower than 2 blocks 
+
+Also I would preffer having diverse buildings of irregular shapes 
+
+# fix 5 
+Remove rooftoops and chimneys as they look offset
+```
