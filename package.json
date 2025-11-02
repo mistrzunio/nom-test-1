@@ -1,0 +1,12 @@
+{
+  "name": "vibcol",
+  "version": "1.0.0",
+  "description": "The web application is an interactive, endless coloring page generator focused on an isometric medieval city landscape theme. Users can color predefined areas by clicking to cycle through a palette of up to 12 colors, and scroll infinitely in any direction, with new content procedurally generated as needed. The app must be responsive and work seamlessly on desktops, tablets, and mobile devices, using web technologies for broad accessibility without requiring downloads.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
